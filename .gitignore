@@ -1,0 +1,7 @@
+# third-party reference reels: kept local only (repo is public)
+refs/
+_work/__pycache__/
+_work/sheets/
+_work/boards/
+_work/ana/*.jpg
+_work/ana/_a.wav

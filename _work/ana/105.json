@@ -1,0 +1,161 @@
+{
+ "idx": 105,
+ "code": "H065",
+ "who": "qfroost",
+ "fps": 25.0,
+ "frames": 223,
+ "w": 1080,
+ "h": 1920,
+ "dur": 8.94,
+ "n_shots": 5,
+ "asl": 1.79,
+ "shots": [
+  {
+   "n": 0,
+   "t0": 0.0,
+   "t1": 7.08,
+   "dur": 7.08,
+   "motion": {
+    "kind": "locked/slow",
+    "dx": -0.005,
+    "dy": -0.002,
+    "zoom": 0.003,
+    "rot": 0.0,
+    "shake": 0.08
+   },
+   "grade": {
+    "luma": 49.5,
+    "contrast": 12.2,
+    "black": 22.4,
+    "white": 76.5,
+    "sat": 14.5,
+    "warm": 8.3,
+    "tint": -2.8
+   }
+  },
+  {
+   "n": 1,
+   "t0": 7.08,
+   "t1": 7.4,
+   "dur": 0.32,
+   "motion": {
+    "kind": "push-in, tilt/ped down, handheld",
+    "dx": -0.111,
+    "dy": -0.151,
+    "zoom": 0.174,
+    "rot": 0.005,
+    "shake": 15.318
+   },
+   "grade": {
+    "luma": 36.1,
+    "contrast": 29.9,
+    "black": 0.4,
+    "white": 96.9,
+    "sat": 47.6,
+    "warm": 14.8,
+    "tint": -2.5
+   }
+  },
+  {
+   "n": 2,
+   "t0": 7.4,
+   "t1": 7.72,
+   "dur": 0.32,
+   "motion": {
+    "kind": "push-in, pan/truck R, tilt/ped down, roll, handheld",
+    "dx": -0.292,
+    "dy": -0.23,
+    "zoom": 0.272,
+    "rot": 0.171,
+    "shake": 3.324
+   },
+   "grade": {
+    "luma": 19.2,
+    "contrast": 17.4,
+    "black": 0.8,
+    "white": 69.8,
+    "sat": 62.3,
+    "warm": 13.5,
+    "tint": -2.2
+   }
+  },
+  {
+   "n": 3,
+   "t0": 7.72,
+   "t1": 8.04,
+   "dur": 0.32,
+   "motion": {
+    "kind": "push-in, pan/truck R, tilt/ped down, handheld",
+    "dx": -0.174,
+    "dy": -0.182,
+    "zoom": 0.35,
+    "rot": -0.0,
+    "shake": 11.767
+   },
+   "grade": {
+    "luma": 24.9,
+    "contrast": 24.4,
+    "black": 0.0,
+    "white": 90.2,
+    "sat": 52.2,
+    "warm": 14.3,
+    "tint": -1.8
+   }
+  },
+  {
+   "n": 4,
+   "t0": 8.04,
+   "t1": 8.92,
+   "dur": 0.88,
+   "motion": {
+    "kind": "push-in, pan/truck R, tilt/ped down",
+    "dx": -0.159,
+    "dy": -0.168,
+    "zoom": 0.32,
+    "rot": -0.004,
+    "shake": 0.27
+   },
+   "grade": {
+    "luma": 36.3,
+    "contrast": 32.8,
+    "black": 0.0,
+    "white": 92.5,
+    "sat": 54.8,
+    "warm": 16.0,
+    "tint": -0.7
+   }
+  }
+ ],
+ "audio": {
+  "bpm": 123.0,
+  "beats": [
+   1.02,
+   1.56,
+   2.04,
+   2.51,
+   3.0,
+   3.48,
+   3.97,
+   4.5,
+   5.04,
+   5.57,
+   6.08,
+   6.59,
+   7.06,
+   7.52,
+   7.99,
+   8.48
+  ],
+  "hits": [
+   1.02,
+   1.56,
+   2.04,
+   2.51,
+   3.0,
+   6.59,
+   7.17,
+   7.78
+  ],
+  "energy_jump": 5.76
+ }
+}

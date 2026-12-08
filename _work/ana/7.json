@@ -1,0 +1,38 @@
+{
+ "idx": 7,
+ "code": "R227",
+ "who": "mister_black_ayann",
+ "fps": 30.0,
+ "frames": 390,
+ "w": 1440,
+ "h": 2560,
+ "dur": 13.0,
+ "n_shots": 1,
+ "asl": 13.0,
+ "shots": [
+  {
+   "n": 0,
+   "t0": 0.0,
+   "t1": 13.0,
+   "dur": 13.0,
+   "motion": {
+    "kind": "pan/truck R, handheld",
+    "dx": -0.188,
+    "dy": -0.015,
+    "zoom": 0.032,
+    "rot": 0.014,
+    "shake": 2.858
+   },
+   "grade": {
+    "luma": 16.1,
+    "contrast": 21.3,
+    "black": 0.0,
+    "white": 83.9,
+    "sat": 51.9,
+    "warm": 2.2,
+    "tint": 5.7
+   }
+  }
+ ],
+ "audio": {}
+}
