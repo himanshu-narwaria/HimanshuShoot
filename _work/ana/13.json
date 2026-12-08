@@ -1,0 +1,495 @@
+{
+ "idx": 13,
+ "code": "N118",
+ "who": "isaacoppermann",
+ "fps": 30.0,
+ "frames": 332,
+ "w": 1080,
+ "h": 1920,
+ "dur": 11.1,
+ "n_shots": 19,
+ "asl": 0.58,
+ "shots": [
+  {
+   "n": 0,
+   "t0": 0.0,
+   "t1": 0.73,
+   "dur": 0.73,
+   "motion": {
+    "kind": "pan/truck L, roll, handheld",
+    "dx": 0.226,
+    "dy": -0.088,
+    "zoom": 0.052,
+    "rot": 0.114,
+    "shake": 0.411
+   },
+   "grade": {
+    "luma": 17.5,
+    "contrast": 20.6,
+    "black": 0.0,
+    "white": 60.0,
+    "sat": 69.0,
+    "warm": -11.6,
+    "tint": 1.8
+   }
+  },
+  {
+   "n": 1,
+   "t0": 0.73,
+   "t1": 1.13,
+   "dur": 0.4,
+   "motion": {
+    "kind": "locked/slow",
+    "dx": 0.013,
+    "dy": 0.013,
+    "zoom": -0.009,
+    "rot": 0.003,
+    "shake": 0.099
+   },
+   "grade": {
+    "luma": 2.6,
+    "contrast": 11.6,
+    "black": 0.0,
+    "white": 51.0,
+    "sat": 94.3,
+    "warm": -0.4,
+    "tint": 2.0
+   }
+  },
+  {
+   "n": 2,
+   "t0": 1.13,
+   "t1": 1.53,
+   "dur": 0.4,
+   "motion": {
+    "kind": "pull-out, handheld",
+    "dx": 0.087,
+    "dy": 0.103,
+    "zoom": -0.212,
+    "rot": 0.03,
+    "shake": 0.377
+   },
+   "grade": {
+    "luma": 18.3,
+    "contrast": 20.2,
+    "black": 0.0,
+    "white": 55.3,
+    "sat": 67.4,
+    "warm": 5.9,
+    "tint": 4.9
+   }
+  },
+  {
+   "n": 3,
+   "t0": 1.53,
+   "t1": 2.17,
+   "dur": 0.63,
+   "motion": {
+    "kind": "push-in, pan/truck R, tilt/ped down, roll, handheld",
+    "dx": -1.265,
+    "dy": -0.293,
+    "zoom": 0.777,
+    "rot": -0.185,
+    "shake": 4.548
+   },
+   "grade": {
+    "luma": 29.6,
+    "contrast": 28.2,
+    "black": 0.0,
+    "white": 72.5,
+    "sat": 62.5,
+    "warm": 8.8,
+    "tint": 6.1
+   }
+  },
+  {
+   "n": 4,
+   "t0": 2.17,
+   "t1": 2.67,
+   "dur": 0.5,
+   "motion": {
+    "kind": "pull-out, pan/truck R, tilt/ped up, roll, handheld",
+    "dx": -3.498,
+    "dy": 0.212,
+    "zoom": -0.142,
+    "rot": -1.205,
+    "shake": 3.863
+   },
+   "grade": {
+    "luma": 22.1,
+    "contrast": 27.7,
+    "black": 0.0,
+    "white": 67.5,
+    "sat": 60.4,
+    "warm": 3.6,
+    "tint": 2.9
+   }
+  },
+  {
+   "n": 5,
+   "t0": 2.67,
+   "t1": 3.2,
+   "dur": 0.53,
+   "motion": {
+    "kind": "locked/slow, handheld",
+    "dx": 0.1,
+    "dy": 0.026,
+    "zoom": -0.066,
+    "rot": -0.006,
+    "shake": 0.562
+   },
+   "grade": {
+    "luma": 27.3,
+    "contrast": 29.4,
+    "black": 0.0,
+    "white": 73.3,
+    "sat": 60.5,
+    "warm": 4.6,
+    "tint": 4.7
+   }
+  },
+  {
+   "n": 6,
+   "t0": 3.2,
+   "t1": 3.83,
+   "dur": 0.63,
+   "motion": {
+    "kind": "push-in, tilt/ped down, handheld",
+    "dx": -0.098,
+    "dy": -0.238,
+    "zoom": 0.504,
+    "rot": 0.021,
+    "shake": 0.967
+   },
+   "grade": {
+    "luma": 17.1,
+    "contrast": 20.6,
+    "black": 0.0,
+    "white": 56.1,
+    "sat": 73.3,
+    "warm": -13.8,
+    "tint": 3.4
+   }
+  },
+  {
+   "n": 7,
+   "t0": 3.83,
+   "t1": 4.67,
+   "dur": 0.83,
+   "motion": {
+    "kind": "locked/slow, handheld",
+    "dx": 0.087,
+    "dy": 0.005,
+    "zoom": -0.008,
+    "rot": 0.015,
+    "shake": 0.351
+   },
+   "grade": {
+    "luma": 13.6,
+    "contrast": 17.7,
+    "black": 0.0,
+    "white": 58.8,
+    "sat": 68.7,
+    "warm": -9.9,
+    "tint": 3.4
+   }
+  },
+  {
+   "n": 8,
+   "t0": 4.67,
+   "t1": 5.3,
+   "dur": 0.63,
+   "motion": {
+    "kind": "pan/truck R",
+    "dx": -0.252,
+    "dy": -0.005,
+    "zoom": 0.058,
+    "rot": -0.076,
+    "shake": 0.103
+   },
+   "grade": {
+    "luma": 18.7,
+    "contrast": 22.4,
+    "black": 0.0,
+    "white": 66.7,
+    "sat": 67.9,
+    "warm": -11.3,
+    "tint": 2.5
+   }
+  },
+  {
+   "n": 9,
+   "t0": 5.3,
+   "t1": 5.97,
+   "dur": 0.67,
+   "motion": {
+    "kind": "pan/truck R, roll, handheld",
+    "dx": -0.523,
+    "dy": -0.063,
+    "zoom": -0.003,
+    "rot": 0.103,
+    "shake": 2.406
+   },
+   "grade": {
+    "luma": 12.4,
+    "contrast": 14.9,
+    "black": 0.0,
+    "white": 47.1,
+    "sat": 57.5,
+    "warm": 0.6,
+    "tint": 1.0
+   }
+  },
+  {
+   "n": 10,
+   "t0": 5.97,
+   "t1": 6.97,
+   "dur": 1.0,
+   "motion": {
+    "kind": "push-in, pan/truck R, roll, handheld",
+    "dx": -1.52,
+    "dy": 0.035,
+    "zoom": 0.805,
+    "rot": -0.626,
+    "shake": 1.553
+   },
+   "grade": {
+    "luma": 21.0,
+    "contrast": 25.4,
+    "black": 0.0,
+    "white": 80.4,
+    "sat": 58.1,
+    "warm": 0.9,
+    "tint": 4.5
+   }
+  },
+  {
+   "n": 11,
+   "t0": 6.97,
+   "t1": 7.43,
+   "dur": 0.47,
+   "motion": {
+    "kind": "locked/slow",
+    "dx": 0.051,
+    "dy": -0.015,
+    "zoom": 0.009,
+    "rot": 0.024,
+    "shake": 0.035
+   },
+   "grade": {
+    "luma": 20.9,
+    "contrast": 24.3,
+    "black": 0.0,
+    "white": 77.3,
+    "sat": 64.5,
+    "warm": 5.5,
+    "tint": 5.4
+   }
+  },
+  {
+   "n": 12,
+   "t0": 7.43,
+   "t1": 8.03,
+   "dur": 0.6,
+   "motion": {
+    "kind": "pull-out, pan/truck L, roll, handheld",
+    "dx": 0.513,
+    "dy": 0.054,
+    "zoom": -0.33,
+    "rot": 0.127,
+    "shake": 0.363
+   },
+   "grade": {
+    "luma": 23.8,
+    "contrast": 26.6,
+    "black": 0.0,
+    "white": 78.0,
+    "sat": 62.7,
+    "warm": 4.7,
+    "tint": 3.2
+   }
+  },
+  {
+   "n": 13,
+   "t0": 8.03,
+   "t1": 8.47,
+   "dur": 0.43,
+   "motion": {
+    "kind": "locked/slow",
+    "dx": 0.057,
+    "dy": -0.018,
+    "zoom": 0.007,
+    "rot": -0.001,
+    "shake": 0.136
+   },
+   "grade": {
+    "luma": 22.3,
+    "contrast": 25.5,
+    "black": 0.0,
+    "white": 80.4,
+    "sat": 56.3,
+    "warm": -0.7,
+    "tint": 3.2
+   }
+  },
+  {
+   "n": 14,
+   "t0": 8.47,
+   "t1": 8.83,
+   "dur": 0.37,
+   "motion": {
+    "kind": "pull-out, pan/truck R, tilt/ped up, roll, handheld",
+    "dx": -0.618,
+    "dy": 0.571,
+    "zoom": -1.985,
+    "rot": -0.46,
+    "shake": 3.3
+   },
+   "grade": {
+    "luma": 22.1,
+    "contrast": 25.3,
+    "black": 0.0,
+    "white": 74.9,
+    "sat": 55.8,
+    "warm": 2.4,
+    "tint": 4.2
+   }
+  },
+  {
+   "n": 15,
+   "t0": 8.83,
+   "t1": 9.13,
+   "dur": 0.3,
+   "motion": {
+    "kind": "locked/slow",
+    "dx": -0.02,
+    "dy": -0.005,
+    "zoom": 0.036,
+    "rot": 0.0,
+    "shake": 0.017
+   },
+   "grade": {
+    "luma": 12.1,
+    "contrast": 16.9,
+    "black": 0.0,
+    "white": 65.9,
+    "sat": 66.3,
+    "warm": 2.4,
+    "tint": 2.8
+   }
+  },
+  {
+   "n": 16,
+   "t0": 9.13,
+   "t1": 9.57,
+   "dur": 0.43,
+   "motion": {
+    "kind": "locked/slow",
+    "dx": 0.002,
+    "dy": -0.045,
+    "zoom": 0.025,
+    "rot": 0.009,
+    "shake": 0.046
+   },
+   "grade": {
+    "luma": 8.8,
+    "contrast": 15.7,
+    "black": 0.0,
+    "white": 46.3,
+    "sat": 75.8,
+    "warm": 1.1,
+    "tint": 2.5
+   }
+  },
+  {
+   "n": 17,
+   "t0": 9.57,
+   "t1": 10.1,
+   "dur": 0.53,
+   "motion": {
+    "kind": "locked/slow",
+    "dx": 0.009,
+    "dy": 0.008,
+    "zoom": -0.022,
+    "rot": -0.002,
+    "shake": 0.099
+   },
+   "grade": {
+    "luma": 18.8,
+    "contrast": 24.4,
+    "black": 0.0,
+    "white": 81.2,
+    "sat": 58.7,
+    "warm": 0.5,
+    "tint": 3.1
+   }
+  },
+  {
+   "n": 18,
+   "t0": 10.1,
+   "t1": 11.07,
+   "dur": 0.97,
+   "motion": {
+    "kind": "locked/slow",
+    "dx": 0.027,
+    "dy": 0.009,
+    "zoom": -0.051,
+    "rot": -0.01,
+    "shake": 0.049
+   },
+   "grade": {
+    "luma": 18.5,
+    "contrast": 22.9,
+    "black": 0.0,
+    "white": 71.0,
+    "sat": 68.3,
+    "warm": 5.5,
+    "tint": 4.9
+   }
+  }
+ ],
+ "audio": {
+  "bpm": 152.0,
+  "beats": [
+   0.07,
+   0.49,
+   0.88,
+   1.28,
+   1.67,
+   2.07,
+   2.44,
+   2.81,
+   3.2,
+   3.6,
+   3.99,
+   4.39,
+   4.78,
+   5.18,
+   5.57,
+   5.94,
+   6.34,
+   6.73,
+   7.13,
+   7.52,
+   7.92,
+   8.29,
+   8.68,
+   9.08,
+   9.45,
+   9.85,
+   10.24,
+   10.63
+  ],
+  "hits": [
+   0.07,
+   0.49,
+   0.74,
+   1.51,
+   2.81,
+   5.67,
+   6.99,
+   9.08
+  ],
+  "energy_jump": 5.71
+ }
+}

@@ -3,7 +3,7 @@
 import json, os, html, sys, shutil
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from plan_data import CONCEPTS, BACKUPS, NEEDS, SETTINGS, SCHEDULE, WEATHER_RULE, ORDER
+from plan_data2 import CONCEPTS, BACKUPS, NEEDS, SETTINGS, SCHEDULE, WEATHER_RULE, ORDER, LOCATIONS
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 OUTDIR = sys.argv[1] if len(sys.argv) > 1 else ROOT
@@ -83,7 +83,7 @@ h2{font:700 27px/1.2 Georgia,serif;margin:0 0 14px}
 h3{font:700 12.5px/1.3 "Segoe UI";text-transform:uppercase;letter-spacing:1.3px;color:var(--acc);margin:22px 0 8px}
 .block{margin-top:56px;padding-top:20px;border-top:1px solid var(--line)}
 p{margin:6px 0}.mut{color:var(--mut)}.lede{font-size:17.5px;color:#d8d3cb;max-width:860px}
-.kpis{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.kpi{flex:1 1 150px}.kpi{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:9px 14px}
+.batchh{display:flex;align-items:baseline;gap:12px;margin:44px 0 6px}.batchh h2{margin:0}.batchh span{color:var(--mut);font-size:13.5px}.bsub{font:700 12px 'Segoe UI';letter-spacing:1.3px;text-transform:uppercase;color:var(--acc2);margin:18px 0 8px}.hook{background:var(--pan3);border-radius:8px;padding:9px 13px;margin:12px 0 0;font-size:14px}.hook b{color:var(--acc);margin-right:6px}.locs td.id{white-space:normal;width:38%}.chip.b2{border-style:dashed}.kpis{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.kpi{flex:1 1 150px}.kpi{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:9px 14px}
 .kpi b{display:block;font:800 22px Georgia,serif;color:var(--acc)}.kpi span{color:var(--mut);font-size:12.5px}
 .howto{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:8px 0 0}.howto span b{color:var(--ink)}
 /* board of boards */
@@ -103,7 +103,7 @@ section.concept{background:var(--pan);border:1px solid var(--line);border-radius
 .chead{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .chead h2{margin:0;font-size:29px;display:flex;gap:12px;align-items:center}.tag{color:var(--acc2);font-size:13.5px;margin-top:4px}
 .nav2{display:flex;gap:6px}.nav2 a{font-size:13px;text-decoration:none;padding:6px 10px;border-radius:8px;background:var(--pan3);color:var(--ink)}.nav2 a:hover{background:var(--acc);color:#111}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.facts div{background:var(--pan2);border-radius:8px;padding:8px 11px;font-size:13px}.facts b{display:block;color:var(--mut);font-size:10.5px;text-transform:uppercase;letter-spacing:1px}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}.facts div{background:var(--pan2);border-radius:8px;padding:8px 11px;font-size:13px}.facts b{display:block;color:var(--mut);font-size:10.5px;text-transform:uppercase;letter-spacing:1px}
 .bigboard{background:var(--pan2);border-radius:12px;padding:10px 12px;margin:8px 0 4px}.bigboard .strip img{height:190px}
 .bigboard .bh{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:6px}
 .two{display:grid;grid-template-columns:270px 1fr;gap:22px;align-items:start;margin-top:14px}
@@ -172,16 +172,21 @@ $('#reset').addEventListener('click',()=>{if(confirm('Clear all ticks?')){st={};
 paint();
 // scroll spy
 const chips=$$('.chips .chip'),targets=chips.map(c=>$(c.getAttribute('href'))).filter(Boolean);
-const spy=()=>{let cur=null;const y=scrollY+innerHeight*0.3;targets.forEach(t=>{if(t.offsetTop<=y)cur=t});
-  chips.forEach(c=>c.classList.toggle('on',cur&&c.getAttribute('href')==='#'+cur.id));
-  const on=$('.chips .chip.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});
+const chipBox=$('.chips');let curId=null,ticking=false;
+// never call scrollIntoView here: from inside the sticky bar it scrolls the whole page back up
+function hscroll(box,el,center){const b=box.getBoundingClientRect(),r=el.getBoundingClientRect();
+  if(center){box.scrollLeft+=(r.left+r.width/2)-(b.left+b.width/2);return}
+  if(r.left<b.left)box.scrollLeft-=b.left-r.left+8;else if(r.right>b.right)box.scrollLeft+=r.right-b.right+8;}
+const spy=()=>{ticking=false;let cur=null;const y=scrollY+innerHeight*0.3;targets.forEach(t=>{if(t.offsetTop<=y)cur=t});
+  const id=cur?cur.id:null;
+  if(id!==curId){curId=id;chips.forEach(c=>c.classList.toggle('on',!!id&&c.getAttribute('href')==='#'+id));const on=$('.chips .chip.on');if(on)hscroll(chipBox,on,false);}
   $('.top').classList.toggle('show',scrollY>900);};
-addEventListener('scroll',spy,{passive:true});spy();
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(spy)}},{passive:true});spy();
 // lightbox
 const lb=$('.lb'),lbImg=$('img.big',lb),lbCap=$('.cap',lb),lbTh=$('.thumbs',lb);let set=[],idx=0;
 function show(i){idx=(i+set.length)%set.length;const b=set[idx];lbImg.src=b.dataset.full;
   lbCap.innerHTML=`${b.dataset.title}<small>frame ${idx+1} of ${set.length} · ${b.dataset.t} · ← → to move, Esc to close</small>`;
-  $$('img',lbTh).forEach((t,k)=>t.classList.toggle('on',k===idx));const on=$$('img',lbTh)[idx];if(on)on.scrollIntoView({block:'nearest',inline:'center'});}
+  $$('img',lbTh).forEach((t,k)=>t.classList.toggle('on',k===idx));const on=$$('img',lbTh)[idx];if(on)hscroll(lbTh,on,true);}
 function openSet(btn){set=$$('button',btn.closest('.strip'));lbTh.innerHTML=set.map((b,k)=>`<img src="${b.querySelector('img').src}" data-k="${k}">`).join('');
   lb.classList.add('open');document.body.style.overflow='hidden';show(set.indexOf(btn));}
 function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
@@ -196,8 +201,8 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))re
   if(lb.classList.contains('open')){if(e.key==='ArrowRight')show(idx+1);else if(e.key==='ArrowLeft')show(idx-1);else if(e.key==='Escape')closeLb();return;}
   if(e.key==='Escape'){help.classList.remove('open');return}
   if(e.key==='?'){help.classList.toggle('open');return}
-  if(/^[0-9]$/.test(e.key)){const n=e.key==='0'?10:+e.key;location.hash='#v'+n;return}
-  if(e.key==='b')location.hash='#boards';if(e.key==='s')location.hash='#schedule';if(e.key==='n')location.hash='#needs';
+  if(/^Digit[0-9]$/.test(e.code)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){let n=+e.code.slice(5);if(n===0)n=10;if(e.shiftKey)n+=10;location.hash='#v'+n;return}
+  if(e.key==='b')location.hash='#boards';if(e.key==='s')location.hash='#schedule';if(e.key==='n')location.hash='#needs';if(e.key==='p')location.hash='#places';
   if(e.key==='j'||e.key==='k'){const secs=$$('section.concept');const y=scrollY+innerHeight*0.3;let cur=secs.findIndex(s=>s.offsetTop>y)-1;if(cur<-1)cur=secs.length-1;
     const nx=e.key==='j'?Math.min(cur+1,secs.length-1):Math.max(cur-1,0);secs[nx].scrollIntoView();}
 });
@@ -224,24 +229,31 @@ def vlinks(text):
                   re.sub(r"(\d+)", r"<a class='vlink' href='#v\1'>\1</a>", m.group(1)), E(text))
 
 
+def loclinks(text):
+    import re
+    return re.sub(r"(^|· )(\d+)", lambda m: m.group(1) + f"<a class='vlink' href='#v{m.group(2)}'>{m.group(2)}</a>", E(text))
+
+
 boards = {c["n"]: board(c["ref"]) for c in CONCEPTS}
-o = [f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Next 10 — Gwalior Shoot Plan</title><style>{CSS}</style></head><body>"]
+o = [f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Next 20 — Gwalior Shoot Plan</title><style>{CSS}</style></head><body>"]
 # top bar
-o.append("<nav class='bar'><a class='brand' href='#top'>Next 10 · <em>Gwalior</em></a><div class='chips'>"
-         "<a class='chip sec' href='#boards'>Boards</a>" + "".join(f"<a class='chip' href='#v{c['n']}' title='{E(c['title'])}'>{c['n']}</a>" for c in CONCEPTS) +
-         "<span class='sep'></span><a class='chip sec' href='#needs'>Needs</a><a class='chip sec' href='#settings'>Settings</a><a class='chip sec' href='#light'>Light</a>"
+o.append("<nav class='bar'><a class='brand' href='#top'>Next 20 · <em>Gwalior</em></a><div class='chips'>"
+         "<a class='chip sec' href='#boards'>Boards</a>" + "".join(("<span class='sep'></span>" if c['n'] == 11 else '') + f"<a class='chip{' b2' if c['batch']==2 else ''}' href='#v{c['n']}' title='{E(c['title'])}'>{c['n']}</a>" for c in CONCEPTS) +
+         "<span class='sep'></span><a class='chip sec' href='#places'>Places</a><a class='chip sec' href='#needs'>Needs</a><a class='chip sec' href='#settings'>Settings</a><a class='chip sec' href='#light'>Light</a>"
          "<a class='chip sec' href='#schedule'>Schedule</a><a class='chip sec' href='#order'>Posting</a><a class='chip sec' href='#backups'>Backups</a></div>"
          "<span class='prog' id='progAll'></span><span class='kbd' title='Keyboard shortcuts'>?</span></nav>")
 o.append("<main id='top'>")
-o.append("""<p class="mut">Pre-production · 8 Dec 2026 · Himanshu reel series</p><h1>Next 10 — the <em>Gwalior</em> shoot plan</h1>
-<p class="lede">Ten videos, each with a different format, light and location, so no two look alike. Every one is matched to a proven reference from your library, measured shot by shot, and planned as real footage shot in Gwalior. We shoot first and edit second.</p>
-<div class="kpis"><div class="kpi"><b>10</b><span>videos, 10 different formats</span></div><div class="kpi"><b>4 + 1</b><span>shoot days + a scout</span></div>
+o.append("""<p class="mut">Pre-production · 8 Dec 2026 · Himanshu reel series</p><h1>Next 20 — the <em>Gwalior</em> shoot plan</h1>
+<p class="lede">Twenty videos in two batches, each with a different format, light and location, so no two look alike. Every one is matched to a proven reference from your library, measured shot by shot, and planned as real footage shot in Gwalior. We shoot first and edit second.</p>
+<div class="kpis"><div class="kpi"><b>20</b><span>videos, 20 different formats</span></div><div class="kpi"><b>5 + 1</b><span>shoot days + a scout (batch 2 rides along on days 1–4)</span></div>
 <div class="kpi"><b>1</b><span>helper every day (+1 photographer friend for one evening)</span></div><div class="kpi"><b>0</b><span>drones, green screens or AI</span></div></div>
-<div class="howto"><span><b>Tap any frame</b> to open the storyboard full size</span><span><b>Tap a shot row</b> to tick it done on set (saved on this device)</span><span><b>Keys</b>: 1–0 videos · B boards · S schedule · J/K next/prev · ?</span></div>""")
+<div class="howto"><span><b>Tap any frame</b> to open the storyboard full size</span><span><b>Tap a shot row</b> to tick it done on set (saved on this device)</span><span><b>Keys</b>: 1–0 videos · Shift+1–0 videos 11–20 · P places · B boards · S schedule · J/K next/prev · ?</span></div>""")
 
 # board of boards
-o.append("<div class='block' id='boards'><h2>Storyboards — all 10 at a glance</h2><p class='mut' style='margin-bottom:12px'>The reference's key frames for each video; the time under each frame is where its shot starts and how long it lasts. Tap a frame to step through the board.</p><div class='boards'>")
+o.append("<div class='block' id='boards'><h2>Storyboards — all 20 at a glance</h2><p class='mut' style='margin-bottom:12px'>The reference's key frames for each video; the time under each frame is where its shot starts and how long it lasts. Tap a frame to step through the board.</p><div class='boards'>")
 for c in CONCEPTS:
+    if c['n'] in (1, 11):
+        o.append(f"<div class='bsub'>{'Batch 1 · the Gwalior city shoot (1–10)' if c['n']==1 else 'Batch 2 · the next ten (11–20)'}</div>")
     o.append(f"<div class='brow'><div class='bt'><span class='num'>{c['n']}</span><div><b>{E(c['title'])}</b><small>{E(c['tag'])}</small><small>{E(stats(c['ref']))}</small>"
              f"<div class='pbar'><i data-prog='v{c['n']}'></i></div></div></div>{strip_html(c['ref'], c['title'], boards[c['n']])}<a class='go' href='#v{c['n']}'>Open plan →</a></div>")
 o.append("</div></div>")
@@ -252,8 +264,12 @@ for k, c in enumerate(CONCEPTS):
     print("concept", c["n"], flush=True)
     prev_n = CONCEPTS[k - 1]["n"] if k > 0 else None; next_n = CONCEPTS[k + 1]["n"] if k < N - 1 else None
     nav = "<div class='nav2'>" + (f"<a href='#v{prev_n}'>← {prev_n}</a>" if prev_n else "") + "<a href='#boards'>Boards</a>" + (f"<a href='#v{next_n}'>{next_n} →</a>" if next_n else "") + "</div>"
+    if c['n'] == 1:
+        o.append("<div class='batchh'><h2>Batch 1 · videos 1–10</h2><span>the Gwalior city shoot</span></div>")
+    if c['n'] == 11:
+        o.append("<div class='batchh' id='batch2'><h2>Batch 2 · videos 11–20</h2><span>most shots ride along on days 1–4; one extra day for business + home</span></div>")
     o.append(f"<section class='concept' id='v{c['n']}'><div class='chead'><div><h2><span class='num'>{c['n']}</span>{E(c['title'])}</h2><div class='tag'>{E(c['tag'])}</div></div>{nav}</div>")
-    o.append(f"<div class='facts'><div><b>When</b>{E(c['when'])}</div><div><b>Where</b>{E(c['where'])}</div><div><b>Difficulty</b>{E(c['diff'])}</div><div><b>You</b>{E(c['you'])}</div></div>")
+    o.append(f"<div class='facts'><div><b>When</b>{E(c['when'])}</div><div><b>Where</b>{E(c['where'])}</div><div><b>Difficulty</b>{E(c['diff'])}</div><div><b>You</b>{E(c['you'])}</div><div><b>Shoot time</b>{E(c['time'])}</div></div><div class='hook'><b>Hook (first second)</b>{E(c['hook'])}</div>")
     o.append(f"<div class='bigboard'><div class='bh'><span>REFERENCE STORYBOARD · tap to enlarge</span><span data-count='v{c['n']}'></span></div>{strip_html(c['ref'], c['title'], boards[c['n']], big=True)}<div class='pbar'><i data-prog='v{c['n']}'></i></div></div>")
     o.append(f"<div class='two'><div>{refcard(c['ref'])}</div><div><div class='why'><b>Why this one:</b> {E(c['why'])}</div>")
     o.append(f"<h3>The Gwalior version</h3><p>{c['adapt']}</p>")
@@ -269,6 +285,8 @@ for k, c in enumerate(CONCEPTS):
     o.append("<details><summary>Edit recipe (after the shoot)</summary><div class='in'><ul>" + "".join(f"<li>{E(x)}</li>" for x in c["edit"]) + "</ul></div></details></div>")
     o.append(f"<p class='risk'>⚠ {E(c['risk'])}</p></section>")
 
+o.append("<div class='block' id='places'><h2>Where to shoot what</h2><p class='mut' style='margin-bottom:10px'>On set, find where you are and shoot everything listed: one trip, many videos.</p><div class='panel'><table class='locs'><thead><tr><th>Location</th><th>Videos (shots)</th></tr></thead><tbody>" +
+         "".join(f"<tr><td class='id'>{E(a)}</td><td>{loclinks(b)}</td></tr>" for a, b in LOCATIONS) + "</tbody></table></div></div>")
 o.append("<div class='block' id='needs'><h2>Everything needed from you</h2><p class='mut' style='margin-bottom:10px'>Tap to tick; ticks stay on this device.</p><div class='grid2'>")
 for k, v in NEEDS.items():
     o.append(f"<div class='panel'><h3>{E(k)}</h3><ul class='chk'>" + "".join(f"<li data-ck='need-{E(k)}-{j}'>{vlinks(x)}</li>" for j, x in enumerate(v)) + "</ul></div>")
@@ -303,7 +321,7 @@ o.append("""<div class='block'><h2>After the shoot</h2><ol><li>Copy the original
 <footer>Reference files play from the <code>refs/</code> folder next to this page when it is opened locally; elsewhere the posters link to the originals on Instagram.</footer></div></main>""")
 o.append("<a class='top' href='#top' title='Back to top'>↑</a>")
 o.append("<div class='lb'><button class='x' type='button' aria-label='Close'>×</button><button class='prev' type='button' aria-label='Previous'>‹</button><img class='big' alt=''><div class='cap'></div><div class='thumbs'></div><button class='next' type='button' aria-label='Next'>›</button></div>")
-o.append("<div class='help'><div><b>Keyboard</b><br><kbd>1</kbd>…<kbd>0</kbd> jump to video 1–10<br><kbd>B</kbd> storyboards · <kbd>S</kbd> schedule · <kbd>N</kbd> needs<br><kbd>J</kbd>/<kbd>K</kbd> next / previous video<br><kbd>←</kbd><kbd>→</kbd> step frames · <kbd>Esc</kbd> close</div></div>")
+o.append("<div class='help'><div><b>Keyboard</b><br><kbd>1</kbd>…<kbd>0</kbd> videos 1–10 · <kbd>Shift</kbd>+<kbd>1</kbd>…<kbd>0</kbd> videos 11–20<br><kbd>P</kbd> places · <kbd>B</kbd> storyboards · <kbd>S</kbd> schedule · <kbd>N</kbd> needs<br><kbd>J</kbd>/<kbd>K</kbd> next / previous video<br><kbd>←</kbd><kbd>→</kbd> step frames · <kbd>Esc</kbd> close</div></div>")
 o.append(f"<script>{JS}</script></body></html>")
 
 p = os.path.join(OUTDIR, OUTNAME)

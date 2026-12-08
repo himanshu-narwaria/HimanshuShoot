@@ -1,0 +1,203 @@
+{
+ "idx": 94,
+ "code": "R008",
+ "who": "Shobhit Gour",
+ "fps": 30.0,
+ "frames": 431,
+ "w": 720,
+ "h": 1280,
+ "dur": 14.371701,
+ "n_shots": 6,
+ "asl": 2.4,
+ "shots": [
+  {
+   "n": 0,
+   "t0": 0.0,
+   "t1": 4.4,
+   "dur": 4.4,
+   "motion": {
+    "kind": "pull-out, pan/truck L, tilt/ped up",
+    "dx": 0.208,
+    "dy": 0.212,
+    "zoom": -0.68,
+    "rot": 0.035,
+    "shake": 0.195
+   },
+   "grade": {
+    "luma": 35.8,
+    "contrast": 24.0,
+    "black": 3.1,
+    "white": 99.2,
+    "sat": 37.9,
+    "warm": 8.2,
+    "tint": 10.8
+   }
+  },
+  {
+   "n": 1,
+   "t0": 4.4,
+   "t1": 7.1,
+   "dur": 2.7,
+   "motion": {
+    "kind": "push-in, pan/truck R, tilt/ped down, handheld",
+    "dx": -0.335,
+    "dy": -0.498,
+    "zoom": 0.801,
+    "rot": 0.063,
+    "shake": 1.308
+   },
+   "grade": {
+    "luma": 38.6,
+    "contrast": 24.2,
+    "black": 7.5,
+    "white": 84.3,
+    "sat": 38.4,
+    "warm": 7.9,
+    "tint": 7.3
+   }
+  },
+  {
+   "n": 2,
+   "t0": 7.1,
+   "t1": 7.3,
+   "dur": 0.2,
+   "motion": {
+    "kind": "push-in, pan/truck R, tilt/ped up, roll, handheld",
+    "dx": -7.112,
+    "dy": 0.677,
+    "zoom": 1.237,
+    "rot": -3.369,
+    "shake": 2.893
+   },
+   "grade": {
+    "luma": 75.0,
+    "contrast": 21.4,
+    "black": 18.4,
+    "white": 99.2,
+    "sat": 3.8,
+    "warm": -1.0,
+    "tint": 3.1
+   }
+  },
+  {
+   "n": 3,
+   "t0": 7.3,
+   "t1": 12.1,
+   "dur": 4.8,
+   "motion": {
+    "kind": "push-in, pan/truck R, handheld",
+    "dx": -0.272,
+    "dy": -0.115,
+    "zoom": 0.412,
+    "rot": -0.033,
+    "shake": 3.42
+   },
+   "grade": {
+    "luma": 50.1,
+    "contrast": 23.3,
+    "black": 11.8,
+    "white": 83.1,
+    "sat": 25.8,
+    "warm": 8.0,
+    "tint": 6.1
+   }
+  },
+  {
+   "n": 4,
+   "t0": 12.1,
+   "t1": 12.4,
+   "dur": 0.3,
+   "motion": {
+    "kind": "push-in, pan/truck R, tilt/ped down, handheld",
+    "dx": -0.386,
+    "dy": -0.216,
+    "zoom": 0.364,
+    "rot": -0.006,
+    "shake": 0.948
+   },
+   "grade": {
+    "luma": 53.0,
+    "contrast": 10.2,
+    "black": 41.2,
+    "white": 81.2,
+    "sat": 79.5,
+    "warm": 43.8,
+    "tint": 63.0
+   }
+  },
+  {
+   "n": 5,
+   "t0": 12.4,
+   "t1": 14.37,
+   "dur": 1.97,
+   "motion": {
+    "kind": "push-in, pan/truck R, tilt/ped down",
+    "dx": -0.253,
+    "dy": -0.234,
+    "zoom": 0.475,
+    "rot": 0.043,
+    "shake": 0.338
+   },
+   "grade": {
+    "luma": 22.4,
+    "contrast": 21.1,
+    "black": 2.4,
+    "white": 76.9,
+    "sat": 40.0,
+    "warm": 5.8,
+    "tint": 6.0
+   }
+  }
+ ],
+ "audio": {
+  "bpm": 143.6,
+  "beats": [
+   0.16,
+   0.56,
+   1.0,
+   1.44,
+   1.86,
+   2.25,
+   2.67,
+   3.07,
+   3.48,
+   3.92,
+   4.34,
+   4.71,
+   5.15,
+   5.57,
+   5.97,
+   6.41,
+   6.83,
+   7.22,
+   7.64,
+   8.06,
+   8.48,
+   8.89,
+   9.31,
+   9.71,
+   10.12,
+   10.54,
+   10.96,
+   11.38,
+   11.8,
+   12.19,
+   12.61,
+   13.03,
+   13.44,
+   13.84,
+   14.26
+  ],
+  "hits": [
+   0.16,
+   2.25,
+   3.92,
+   4.71,
+   5.97,
+   7.22,
+   12.19,
+   13.84
+  ],
+  "energy_jump": 4.48
+ }
+}

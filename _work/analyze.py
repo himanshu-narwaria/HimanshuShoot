@@ -4,7 +4,7 @@ import json, os, subprocess, sys
 import cv2, numpy as np, librosa
 from scenedetect import detect, ContentDetector, AdaptiveDetector
 
-PICKS = [31, 3]
+PICKS = [79, 111, 97, 104, 88, 13, 32, 64, 65, 94]
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "ana"); os.makedirs(OUT, exist_ok=True)
 top = json.load(open(os.path.join(HERE, "short120.json"), encoding="utf-8"))
