@@ -7,7 +7,7 @@ from plan_data2 import CONCEPTS, BACKUPS, NEEDS, SETTINGS, SCHEDULE, WEATHER_RUL
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 OUTDIR = sys.argv[1] if len(sys.argv) > 1 else ROOT
-OUTNAME = sys.argv[2] if len(sys.argv) > 2 else "Gwalior Shoot Plan - Next 10.html"
+OUTNAME = sys.argv[2] if len(sys.argv) > 2 else "index.html"
 ASSETS = os.path.join(OUTDIR, "assets"); os.makedirs(ASSETS, exist_ok=True)
 top = json.load(open(os.path.join(HERE, "short120.json"), encoding="utf-8"))
 refmap = json.load(open(os.path.join(HERE, "refmap.json"), encoding="utf-8"))
@@ -109,6 +109,8 @@ section.concept{background:var(--pan);border:1px solid var(--line);border-radius
 .two{display:grid;grid-template-columns:270px 1fr;gap:22px;align-items:start;margin-top:14px}
 .ref{background:var(--pan2);border-radius:10px;overflow:hidden}.vwrap{background:#000}.ref video{width:100%;display:block;max-height:440px;background:#000}
 .rmeta{padding:8px 10px;font-size:12.5px;display:flex;flex-direction:column;gap:2px}.rmeta span{color:var(--mut)}.rmeta .links{color:var(--mut)}
+.igpost{display:block;position:relative;text-decoration:none}.igpost img{width:100%;display:block;max-height:440px;object-fit:cover}
+.igpost span{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;background:rgba(0,0,0,.72);color:#fff;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:16px}.igpost:hover span{background:var(--acc);color:#111}
 .ref.small{width:180px;flex:0 0 auto}.ref.small video{max-height:280px}
 .why{background:#221c14;border-left:3px solid var(--acc);padding:10px 14px;border-radius:6px;margin:0 0 10px}
 ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
@@ -208,8 +210,11 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))re
 });
 $('.kbd').onclick=()=>help.classList.add('open');help.onclick=()=>help.classList.remove('open');
 // videos missing (e.g. hosted without refs/): fall back to poster linking to Instagram
-$$('video').forEach(v=>v.addEventListener('error',()=>{const a=document.createElement('a');a.href=v.dataset.url;a.target='_blank';
-  a.innerHTML=`<img src="${v.poster}" style="width:100%;display:block">`;v.replaceWith(a);},true));
+function toLink(v){if(!v.isConnected)return;const a=document.createElement('a');a.href=v.dataset.url;a.target='_blank';a.rel='noopener';a.className='igpost';
+  a.innerHTML=`<img src="${v.poster}" alt="" loading="lazy"><span>▶ Watch on Instagram</span>`;v.replaceWith(a);}
+$$('video').forEach(v=>v.addEventListener('error',()=>toLink(v),true));
+// online the refs/ folder isn't deployed (third-party reels): check once, then swap every player for an Instagram link
+if(location.protocol!=='file:'){const v0=$('video');if(v0)fetch(v0.getAttribute('src'),{method:'HEAD'}).then(r=>{if(!r.ok)$$('video').forEach(toLink)}).catch(()=>$$('video').forEach(toLink));}
 $$('video').forEach(v=>v.addEventListener('play',()=>$$('video').forEach(o=>{if(o!==v)o.pause()})));
 """
 

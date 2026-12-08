@@ -2,7 +2,7 @@
 
 Pre-production plan for the next twenty reels in two batches (1–10, 11–20), shot in Gwalior. Each one is matched to a measured reference reel.
 
-Open **`Gwalior Shoot Plan - Next 10.html`** in a browser:
+Open **`index.html`** in a browser (live at https://himanshushoot.vercel.app/):
 
 - **Storyboards** at the top show all twenty references; tap any frame to step through it full size (← → / swipe, Esc to close).
 - **Shot lists**: tap a row to tick it done on set. Ticks are saved on that device, and progress shows in the top bar.
